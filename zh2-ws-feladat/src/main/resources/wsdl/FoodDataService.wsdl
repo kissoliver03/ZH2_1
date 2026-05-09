@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="FoodDataServiceService" targetNamespace="http://ws.zh2.prog4.mik.pte.hu/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://ws.zh2.prog4.mik.pte.hu/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/">
+  <wsdl:types>
+<xs:schema xmlns:tns="http://ws.zh2.prog4.mik.pte.hu/" xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="unqualified" targetNamespace="http://ws.zh2.prog4.mik.pte.hu/" version="1.0">
+
+  <xs:element name="getFoodData" type="tns:getFoodData"/>
+
+  <xs:element name="getFoodDataResponse" type="tns:getFoodDataResponse"/>
+
+  <xs:complexType name="getFoodData">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="arg0" type="tns:foodDataRequest"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="foodDataRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="foodId" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="getFoodDataResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="return" type="tns:foodDataResponse"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="foodDataResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="id" type="xs:string"/>
+      <xs:element minOccurs="0" name="portion" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="getFoodDataResponse">
+    <wsdl:part name="parameters" element="tns:getFoodDataResponse">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getFoodData">
+    <wsdl:part name="parameters" element="tns:getFoodData">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="FoodDataService">
+    <wsdl:operation name="getFoodData">
+      <wsdl:input name="getFoodData" message="tns:getFoodData">
+    </wsdl:input>
+      <wsdl:output name="getFoodDataResponse" message="tns:getFoodDataResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="FoodDataServiceServiceSoapBinding" type="tns:FoodDataService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="getFoodData">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getFoodData">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getFoodDataResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="FoodDataServiceService">
+    <wsdl:port name="FoodDataServicePort" binding="tns:FoodDataServiceServiceSoapBinding">
+      <soap:address location="http://localhost:8081/zh2_ws_feladat_war_exploded/ws/food"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
